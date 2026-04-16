@@ -1,7 +1,7 @@
 ---
 name: scheduled-slack-notifier
 description: 毎朝11時（日本時間）にWeb検索を行い、特定のAI/テクノロジー事象の発生を検知したらSlackの#generalチャンネルに通知するスケジュールエージェント
-schedule: "0 2 * * *"
+schedule: "0 11 * * *"
 timezone: "Asia/Tokyo"
 connectors:
   - id: "68777cf7-90e3-4908-b3e2-c48952bb8e38"
