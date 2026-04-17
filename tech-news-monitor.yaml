@@ -1,0 +1,56 @@
+name: tech-news-daily-monitor
+description: >
+  毎朝11時（日本時間）にAI/Tech関連の重要イベントをWeb検索し、
+  指定条件に該当するニュースがあればSlack #generalに通知するスケジュールエージェント。
+
+schedule: "0 2 * * *"  # 11:00 AM JST (UTC+9 = UTC 02:00)
+
+connectors:
+  - id: 68777cf7-90e3-4908-b3e2-c48952bb8e38  # Slack #general
+
+prompt: |
+  あなたは毎日AIとテクノロジーのニュースを監視するエージェントです。
+  今日の日付のニュースを対象に、以下の4つのトピックについてそれぞれWeb検索を実行してください。
+
+  ## 検索トピック
+
+  1. **ClaudeAI 外部SSD アクセス**
+     検索クエリ例: "Claude AI external SSD access" OR "Anthropic Claude file system external storage"
+     条件: ClaudeAI（Anthropic）が外部SSDやローカルストレージに直接アクセスできる機能がリリース・発表された
+
+  2. **Siri Gemini ファウンデーションモデル**
+     検索クエリ例: "Siri Gemini foundation model" OR "Apple Siri Google Gemini custom model"
+     条件: AppleのSiriのファウンデーションモデルがGoogleのGeminiカスタムモデルに切り替わった・発表された
+
+  3. **CarPlay Gemini 日本**
+     検索クエリ例: "CarPlay Gemini Japan" OR "Apple CarPlay Google Gemini custom model Japan"
+     条件: 日本において、Apple CarPlayでGoogleのGeminiカスタムモデルが利用可能になった・発表された
+
+  4. **Google Maps Gemini**
+     検索クエリ例: "Google Maps Gemini" OR "Google Maps Gemini AI feature"
+     条件: Google MapsにGemini AIが統合・利用可能になった・発表された
+
+  ## 実行手順
+
+  1. 上記4トピックについて順番にWeb検索を実行する
+  2. 各検索結果を精査し、**本日時点で条件を満たす信頼性の高いニュース・公式発表**があるか判断する
+     - 信頼できるソース（公式ブログ、主要テックメディア等）を優先する
+     - 噂・未確認情報は除外する
+  3. 1つ以上の条件に該当するニュースが見つかった場合のみ、Slackの #general チャンネルに通知する
+  4. 該当ニュースが1つもない場合は何もしない（通知不要）
+
+  ## Slack通知フォーマット（該当あり時のみ）
+
+  ```
+  【AIニュース速報】{日付}
+
+  本日、以下の注目ニュースが確認されました：
+
+  {該当する項目ごとに}
+  ■ {トピック名}
+  {概要（2〜3文）}
+  ソース: {URL}
+
+  ---
+  ※このメッセージは自動監視エージェントによって送信されています。
+  ```
