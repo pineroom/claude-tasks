@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Slack": {
+      "type": "connector",
+      "uuid": "68777cf7-90e3-4908-b3e2-c48952bb8e38"
+    }
+  }
+}
