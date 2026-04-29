@@ -1,0 +1,3 @@
+# AI news monitor - runs at 11:00 AM JST (02:00 UTC) daily
+# Install: crontab -l | cat - scripts/crontab.txt | crontab -
+0 2 * * * /home/user/claude-tasks/scripts/news_monitor.sh
