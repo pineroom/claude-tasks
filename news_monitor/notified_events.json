@@ -1,0 +1,9 @@
+{
+  "last_checked": null,
+  "events": {
+    "claude_ssd_access":    { "notified": false, "notified_date": null },
+    "siri_gemini_model":    { "notified": false, "notified_date": null },
+    "carplay_gemini_japan": { "notified": false, "notified_date": null },
+    "gemini_google_maps":   { "notified": false, "notified_date": null }
+  }
+}
