@@ -33,6 +33,7 @@ connectors:
 
 以下の検索クエリで最新ニュースを検索してください。各クエリで直近1〜2日以内の情報に注目します。
 
+**英語クエリ：**
 1. `Claude AI external SSD access Anthropic announcement`
 2. `"Claude Code" external storage SSD access`
 3. `Siri foundation model Gemini custom Apple announcement`
@@ -42,11 +43,17 @@ connectors:
 7. `Google Maps Gemini integration launch`
 8. `Google Maps Gemini feature release`
 
+**日本語クエリ：**
+9. `Claude AI 外部SSD アクセス Anthropic 発表`
+10. `Siri Gemini カスタムモデル Apple 採用 発表`
+11. `CarPlay Gemini 日本 対応 発表`
+12. `Google マップ Gemini 統合 リリース`
+
 ### ステップ2：検索結果の評価
 
 各検索結果について以下を判断してください：
 
-- **発生確認の条件**: 公式発表（Anthropic/Apple/Googleの公式ブログ、プレスリリース）または信頼性の高いメディア（The Verge, TechCrunch, 9to5Mac, 日経など）による報道がある
+- **発生確認の条件**: 公式発表（Anthropic/Apple/Googleの公式ブログ、プレスリリース）または信頼性の高いメディア（The Verge, TechCrunch, 9to5Mac, 日経、ITmedia、Engadget日本版など）による報道がある
 - **不確実な情報（噂・リーク・予測）は通知しない**
 - **過去に既に広く報道された古いニュースは通知しない**（今日または昨日以降の新しい情報のみ）
 
