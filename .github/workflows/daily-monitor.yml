@@ -1,0 +1,33 @@
+name: Daily Tech Event Monitor
+
+on:
+  schedule:
+    # 2:00 AM UTC = 11:00 AM JST (UTC+9)
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Allow manual trigger for testing
+
+jobs:
+  monitor:
+    name: Check tech events and notify Slack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: monitor/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r monitor/requirements.txt
+
+      - name: Run monitoring script
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python monitor/check_events.py
