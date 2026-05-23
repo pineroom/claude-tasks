@@ -33,14 +33,25 @@ connectors:
 
 以下の検索クエリで最新ニュースを検索してください。各クエリで直近1〜2日以内の情報に注目します。
 
+**① Claude AI 外部SSDアクセス**
 1. `Claude AI external SSD access Anthropic announcement`
 2. `"Claude Code" external storage SSD access`
-3. `Siri foundation model Gemini custom Apple announcement`
-4. `Apple Siri Gemini integration announcement`
-5. `CarPlay Gemini Japan availability`
-6. `Apple CarPlay Gemini custom model Japan`
-7. `Google Maps Gemini integration launch`
-8. `Google Maps Gemini feature release`
+3. `ClaudeAI 外部SSD アクセス Anthropic`
+
+**② Siri × Gemini**
+4. `Siri foundation model Gemini custom Apple announcement`
+5. `Apple Siri Gemini integration announcement`
+6. `Siri Geminiカスタムモデル Apple 発表`
+
+**③ CarPlay × Gemini（日本）**
+7. `CarPlay Gemini Japan availability`
+8. `Apple CarPlay Gemini custom model Japan`
+9. `CarPlay Gemini 日本 対応 発表`
+
+**④ Google Maps × Gemini**
+10. `Google Maps Gemini integration launch`
+11. `Google Maps Gemini feature release`
+12. `Google マップ Gemini 機能 リリース`
 
 ### ステップ2：検索結果の評価
 
@@ -52,7 +63,7 @@ connectors:
 
 ### ステップ3：Slackへの通知
 
-事象が1つ以上確認された場合、Slackの#generalチャンネル（チャンネルID: C02NBM6FA）に以下のフォーマットで通知してください。
+事象が1つ以上確認された場合、`slack_send_message` ツールを使いSlackの#generalチャンネル（チャンネルID: C02NBM6FA）に以下のフォーマットで通知してください。
 
 **通知フォーマット:**
 
