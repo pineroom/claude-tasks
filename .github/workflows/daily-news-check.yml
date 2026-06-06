@@ -1,0 +1,37 @@
+name: Daily AI News Check
+
+on:
+  schedule:
+    # 11:00 AM JST = 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (skip Slack post)'
+        required: false
+        default: 'false'
+        type: boolean
+
+jobs:
+  check-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install anthropic requests duckduckgo-search
+
+      - name: Run daily news check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_BOT_TOKEN: ${{ inputs.dry_run == 'true' && '' || secrets.SLACK_BOT_TOKEN }}
+        run: python scripts/daily_news_check.py
